@@ -19,6 +19,11 @@ export interface NativeModel {
     readonly input: readonly string[]
     readonly output: readonly string[]
   }
+  /** Additive reasoning-effort variants; `settings.reasoningEffort` is understood by OpenCode 2.6+. */
+  readonly variants?: ReadonlyArray<{
+    readonly id: string
+    readonly settings?: Readonly<Record<string, unknown>>
+  }>
   readonly limit: {
     readonly context: number
     readonly input?: number
@@ -83,11 +88,19 @@ export function toNativeModel(id: string, model: EnrichedModel): NativeModel | u
     ? (model.status as NativeModel["status"])
     : "active"
 
+  const efforts = Array.isArray(model.reasoning_efforts)
+    ? [...new Set(model.reasoning_efforts.filter((value): value is string => typeof value === "string" && value.length > 0 && value !== "default"))]
+    : []
+  const variants = efforts.length > 0
+    ? efforts.map((effort) => ({ id: effort, settings: { reasoningEffort: effort } }))
+    : undefined
+
   return {
     id,
     name: typeof model.name === "string" && model.name.length > 0 ? model.name : id,
     ...(typeof model.family === "string" && model.family.length > 0 ? { family: model.family } : {}),
     capabilities: { tools: model.tool_call === true, input, output },
+    ...(variants !== undefined ? { variants } : {}),
     limit: {
       context,
       ...(limitInput !== undefined ? { input: limitInput } : {}),
@@ -122,6 +135,12 @@ export function applyNativeModel(draft: MutableModel, model: NativeModel): void 
     tools: model.capabilities.tools,
     input: [...model.capabilities.input],
     output: [...model.capabilities.output],
+  }
+  if (model.variants !== undefined && model.variants.length > 0) {
+    draft.variants = model.variants.map((variant) => ({
+      id: variant.id as Model.Info["variants"][number]["id"],
+      ...(variant.settings !== undefined ? { settings: { ...variant.settings } } : {}),
+    })) as MutableModel["variants"]
   }
   draft.limit = {
     context: model.limit.context,

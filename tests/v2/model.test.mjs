@@ -78,6 +78,32 @@ test("missing or invalid metadata falls back to safe values", () => {
   assert.deepEqual(model.capabilities.output, ["text"])
 })
 
+test("reasoning efforts become additive variants and still decode with the 2.0.21 schema", () => {
+  const model = apply("deepseek-v4.1-flash", {
+    name: "deepseek-v4.1-flash",
+    reasoning: true,
+    reasoning_efforts: ["low", "high", "max", "low"],
+    reasoning_default_effort: "high",
+    reasoning_can_disable: true,
+    always_reasoning: true,
+    limit: { context: 128000, output: 8192 },
+  })
+  assert.deepEqual(
+    model.variants.map((variant) => variant.id),
+    ["low", "high", "max"],
+  )
+  for (const variant of model.variants) {
+    assert.deepEqual(variant.settings, { reasoningEffort: variant.id })
+  }
+  // Capabilities keep the exact 2.0.21 shape (no reasoning key injected).
+  assert.deepEqual(Object.keys(model.capabilities).sort(), ["input", "output", "tools"])
+})
+
+test("models without reasoning efforts keep the original empty variants", () => {
+  const model = apply("plain-model", { name: "plain-model", limit: { context: 1, output: 1 } })
+  assert.deepEqual(model.variants, [])
+})
+
 test("invalid IDs are skipped instead of producing broken references", () => {
   assert.equal(toNativeModel("", { name: "x", limit: { context: 1, output: 1 } }), undefined)
   assert.equal(toNativeModel("a#variant", { name: "x", limit: { context: 1, output: 1 } }), undefined)

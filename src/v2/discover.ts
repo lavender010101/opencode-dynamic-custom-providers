@@ -23,6 +23,11 @@ export interface EnrichedModel {
   cost?: { input: number; output: number; cache_read?: number; cache_write?: number }
   limit: { context: number; input?: number; output: number }
   modalities?: { input: string[]; output: string[] }
+  /** Additive reasoning metadata advertised by the endpoint (e.g. hub /v1/models). */
+  reasoning_efforts?: string[]
+  reasoning_default_effort?: string
+  reasoning_can_disable?: boolean
+  always_reasoning?: boolean
 }
 
 interface ModelsDevModel {
@@ -52,6 +57,10 @@ interface EndpointModel {
   output_cost?: number
   capabilities?: { tool_choice?: boolean; function_calling?: boolean; reasoning?: boolean; temperature?: boolean }
   supported_parameters?: string[]
+  reasoning_efforts?: unknown
+  reasoning_default_effort?: unknown
+  reasoning_can_disable?: unknown
+  always_reasoning?: unknown
 }
 
 export interface DiscoverOptions {
@@ -341,6 +350,19 @@ export async function discoverAndEnrich(baseURL: string, options: DiscoverOption
       }
     }
     if (!model.reasoning) delete model.reasoning
+    const efforts = Array.isArray(item.reasoning_efforts)
+      ? [...new Set(item.reasoning_efforts.filter((value): value is string => typeof value === "string" && value.length > 0))]
+      : undefined
+    if (efforts && efforts.length > 0) {
+      model.reasoning_efforts = efforts
+      if (typeof item.reasoning_default_effort === "string" && efforts.includes(item.reasoning_default_effort)) {
+        model.reasoning_default_effort = item.reasoning_default_effort
+      }
+      if (typeof item.reasoning_can_disable === "boolean") model.reasoning_can_disable = item.reasoning_can_disable
+      if (typeof item.always_reasoning === "boolean") model.always_reasoning = item.always_reasoning
+    } else if (item.always_reasoning === true) {
+      model.always_reasoning = true
+    }
     if (!model.temperature) delete model.temperature
     if (!model.attachment) delete model.attachment
     if (model.family === undefined) delete model.family
