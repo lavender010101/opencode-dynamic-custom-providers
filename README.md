@@ -3,12 +3,12 @@
 This plugin extends OpenCode with dynamic model discovery for OpenAI-compatible providers, enriched with metadata from [models.dev](https://models.dev).
 
 > **OpenCode V2:** this package targets OpenCode V1. For OpenCode V2 (`2.0.21`) install
-> [`opencode-dynamic-custom-providers-v2`](https://github.com/b3nw/opencode-dynamic-custom-providers/blob/main/packages/v2/README.md) instead:
+> [`@lavender010101/opencode-dynamic-custom-providers-v2`](https://github.com/b3nw/opencode-dynamic-custom-providers/blob/main/packages/v2/README.md) instead:
 >
 > | OpenCode | Package | Config |
 > |---|---|---|
 > | V1 (`>=1.14`) | `opencode-dynamic-custom-providers` (this package) | `"plugin"`, `provider.<id>.options.baseURL` |
-> | V2 (`2.0.21`) | `opencode-dynamic-custom-providers-v2` | `"plugins"`, `providers.<id>.settings.baseURL` |
+> | V2 (`2.0.21`) | `@lavender010101/opencode-dynamic-custom-providers-v2` | `"plugins"`, `providers.<id>.settings.baseURL` |
 
 ## Features
 
@@ -58,26 +58,26 @@ opencode plugin ./opencode-dynamic-custom-providers
 
 The GitHub and local-clone commands above install the V1 plugin only. Do not use them for OpenCode V2.
 
-### OpenCode V2 (`2.0.21`): `opencode-dynamic-custom-providers-v2`
+### OpenCode V2 (`2.0.21`): `@lavender010101/opencode-dynamic-custom-providers-v2`
 
-Install the V2 plugin:
+Install the V2 plugin directly from GitHub (no npm publish required):
 
 ```bash
-opencode plugin add opencode-dynamic-custom-providers-v2@1.0.0
+opencode plugin add git+https://github.com/lavender010101/opencode-dynamic-custom-providers-v2.git
 ```
 
 or add it to the `plugins` array of `opencode.json(c)`:
 
 ```jsonc
 {
-  "plugins": ["opencode-dynamic-custom-providers-v2@1.0.0"]
+  "plugins": ["git+https://github.com/lavender010101/opencode-dynamic-custom-providers-v2.git"]
 }
 ```
 
 #### Alternative: Local Clone (for Development)
 
 ```bash
-git clone https://github.com/b3nw/opencode-dynamic-custom-providers
+git clone https://github.com/lavender010101/opencode-dynamic-custom-providers
 cd opencode-dynamic-custom-providers/packages/v2
 npm ci --ignore-scripts
 npm run build
@@ -92,7 +92,7 @@ file; OpenCode V2 loads `server.js`, `tui.js` and `rpc.js` from it):
 }
 ```
 
-See the [V2 README](https://github.com/b3nw/opencode-dynamic-custom-providers/blob/main/packages/v2/README.md) for V2 configuration (`providers.<id>.settings.baseURL`).
+See the [V2 README](https://github.com/lavender010101/opencode-dynamic-custom-providers-v2#readme) for V2 configuration (`providers.<id>.settings.baseURL`).
 
 ## Configuration
 

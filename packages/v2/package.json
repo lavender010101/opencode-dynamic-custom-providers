@@ -1,7 +1,7 @@
 {
-  "name": "opencode-dynamic-custom-providers-v2",
-  "version": "1.0.0",
-  "description": "Dynamic model discovery for OpenAI-compatible providers in OpenCode V2 (@opencode/plugin 2.0.21) with models.dev enrichment",
+  "name": "@lavender010101/opencode-dynamic-custom-providers-v2",
+  "version": "1.0.1",
+  "description": "Dynamic model discovery for OpenAI-compatible providers in OpenCode V2 (@opencode/plugin 2.0.21) with models.dev enrichment and reasoning-effort variants",
   "type": "module",
   "main": "./dist/v2/server.js",
   "types": "./dist/v2/server.d.ts",
@@ -49,7 +49,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/b3nw/opencode-dynamic-custom-providers.git",
+    "url": "git+https://github.com/lavender010101/opencode-dynamic-custom-providers.git",
     "directory": "packages/v2"
   },
   "dependencies": {

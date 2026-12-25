@@ -1,4 +1,4 @@
-# opencode-dynamic-custom-providers-v2
+# @lavender010101/opencode-dynamic-custom-providers-v2
 
 Dynamic model discovery for OpenAI-compatible providers in **OpenCode V2**, enriched with
 [models.dev](https://models.dev) metadata. This is the V2 companion of
@@ -12,12 +12,12 @@ Dynamic model discovery for OpenAI-compatible providers in **OpenCode V2**, enri
 | OpenCode | Package | Plugin config key | Provider config | Install |
 |---|---|---|---|---|
 | V1 (`>=1.14`) | `opencode-dynamic-custom-providers` `2.x` | `"plugin": [...]` | `provider.<id>.options.baseURL` | `opencode plugin opencode-dynamic-custom-providers` |
-| V2 (`2.0.21`) | `opencode-dynamic-custom-providers-v2` `1.0.x` | `"plugins": [...]` | `providers.<id>.settings.baseURL` | add to `plugins` (below) or `opencode plugin add opencode-dynamic-custom-providers-v2` |
+| V2 (`2.0.21`) | `@lavender010101/opencode-dynamic-custom-providers-v2` `1.0.x` | `"plugins": [...]` | `providers.<id>.settings.baseURL` | add to `plugins` (below) or `opencode plugin add @lavender010101/opencode-dynamic-custom-providers-v2` |
 
 The two packages are independent; install exactly one per OpenCode installation. Do not
 configure `opencode-dynamic-custom-providers` (or a subpath of it) in OpenCode V2: its default
 export is a V1 `{ id, server }` plugin, which the V2 loader rejects. Their plugin IDs differ
-(`opencode-dynamic-custom-providers` vs `opencode-dynamic-custom-providers-v2`), so an accidental
+(`opencode-dynamic-custom-providers` vs `@lavender010101/opencode-dynamic-custom-providers-v2`), so an accidental
 double install cannot register the same ID twice.
 
 ## Install
@@ -27,9 +27,9 @@ Project or global `opencode.json(c)`:
 ```jsonc
 {
   "plugins": [
-    "opencode-dynamic-custom-providers-v2@1.0.0"
+    "@lavender010101/opencode-dynamic-custom-providers-v2@1.0.1"
     // or with options:
-    // { "package": "opencode-dynamic-custom-providers-v2@1.0.0", "options": { "displayStyle": "name" } }
+    // { "package": "@lavender010101/opencode-dynamic-custom-providers-v2@1.0.1", "options": { "displayStyle": "name" } }
   ]
 }
 ```
@@ -77,7 +77,7 @@ absent from OpenCode's model lists.
 ```jsonc
 {
   "plugins": [{
-    "package": "opencode-dynamic-custom-providers-v2@1.0.0",
+    "package": "@lavender010101/opencode-dynamic-custom-providers-v2@1.0.1",
     "options": {
       "displayStyle": "slug",                 // "slug" (model ID, default) or "name" (friendly name)
       "providers": {
@@ -126,7 +126,7 @@ they are never kept for a different account, even if the new discovery fails.
 | TUI | `/reload-models` (alias `/refresh-models`) | Re-discovers every dynamic provider. |
 | Agent tool | `refresh-models` | Same as `/reload-models`; optional `providerID`. |
 | Agent tool | `add-provider` | Restricted add on already approved origins (see Security model): new-provider adds are credential-free; updates of an existing provider on its same approved origin use its active credential. Anything else returns `approval_required` without contacting the endpoint. |
-| RPC | `opencode-dynamic-custom-providers-v2` → `status`, `refresh`, `addProvider` | Shared server contract used by the TUI (exported from `opencode-dynamic-custom-providers-v2/rpc`). |
+| RPC | `@lavender010101/opencode-dynamic-custom-providers-v2` → `status`, `refresh`, `addProvider` | Shared server contract used by the TUI (exported from `@lavender010101/opencode-dynamic-custom-providers-v2/rpc`). |
 
 In OpenCode 2.0.21 agent tools from plugins are exposed through Code Mode
 (`tools["refresh-models"]({})` inside `execute`), not as top-level function tools.
@@ -255,9 +255,9 @@ the models discovered by the update are applied at that moment.
 
 ## Migrating from the V1 package
 
-| V1 (`opencode-dynamic-custom-providers`) | V2 (`opencode-dynamic-custom-providers-v2`) |
+| V1 (`opencode-dynamic-custom-providers`) | V2 (`@lavender010101/opencode-dynamic-custom-providers-v2`) |
 |---|---|
-| `"plugin": ["opencode-dynamic-custom-providers"]` | `"plugins": ["opencode-dynamic-custom-providers-v2@1.0.0"]` |
+| `"plugin": ["opencode-dynamic-custom-providers"]` | `"plugins": ["@lavender010101/opencode-dynamic-custom-providers-v2@1.0.1"]` |
 | `provider.<id>` | `providers.<id>` |
 | `npm: "@ai-sdk/openai-compatible"` | `package: "@opencode/ai/providers/openai-compatible"` (or omit) |
 | `options.baseURL` | `settings.baseURL` |
