@@ -22,19 +22,22 @@ double install cannot register the same ID twice.
 
 ## Install
 
-Project or global `opencode.json(c)`:
+Install directly from the standalone GitHub repository (prebuilt `dist/v2` is committed there):
+
+```bash
+opencode plugin add git+https://github.com/lavender010101/opencode-dynamic-custom-providers-v2.git
+```
+
+Or add it to `opencode.json(c)`:
 
 ```jsonc
 {
   "plugins": [
-    "@lavender010101/opencode-dynamic-custom-providers-v2@1.0.1"
-    // or with options:
-    // { "package": "@lavender010101/opencode-dynamic-custom-providers-v2@1.0.1", "options": { "displayStyle": "name" } }
+    "git+https://github.com/lavender010101/opencode-dynamic-custom-providers-v2.git"
   ]
 }
 ```
 
-OpenCode installs the package itself (production dependencies only, install scripts disabled).
 The only runtime dependency is `jsonc-parser`.
 
 ## Configure a provider
